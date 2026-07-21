@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+*.log
+*.pid
+.env
+.env.local
+.env.*.local
+.DS_Store
+backend/uploads/
+backend/.env
+frontend/.env.local
+frontend/.env.*.local
+coverage/

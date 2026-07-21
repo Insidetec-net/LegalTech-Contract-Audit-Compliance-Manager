@@ -1,0 +1,42 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: legaltech
+      POSTGRES_USER: legaltech
+      POSTGRES_PASSWORD: legaltech
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ../backend:/app
+    command: sh -c "npm install && npm run dev"
+    environment:
+      PORT: 4000
+      DATABASE_URL: postgres://legaltech:legaltech@db:5432/legaltech
+    ports:
+      - '4000:4000'
+    depends_on:
+      - db
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ../frontend:/app
+    command: sh -c "npm install && npm run dev"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+    ports:
+      - '3000:3000'
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
